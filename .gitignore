@@ -23,3 +23,6 @@ venv/
 # Credentials
 .kaggle/
 kaggle.json
+
+# Tableau temp/lock files
+tableau/.~*
