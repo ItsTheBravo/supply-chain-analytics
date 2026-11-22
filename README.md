@@ -3,6 +3,12 @@ A full-stack data and machine learning project demonstrating an end-to-end analy
 
 ![Dashboard Preview](tableau/screenshots/dashboard_main.png)
 
+> **Results at a glance**
+> - 54.8% of 180,519 orders arrived late. First Class shipping was late 95.3% of the time (Standard Class: 38.1%).
+> - The late rate is similar in all 23 product categories (53% to 58%), which points to a shipping-process problem rather than a product problem.
+> - A Random Forest flags late shipments with 86.1% precision and 55.9% recall (accuracy 70.9%, AUC-ROC 0.771), against about 55% accuracy for always predicting "late". Recall is the weak spot: it misses roughly 44% of late orders.
+> - The data figures above are checked automatically in CI against `tableau/tableau_export.csv`. Model metrics come from `notebooks/02_machine_learning.ipynb`.
+
 ---
 
 # 📘 Table of Contents
@@ -38,7 +44,7 @@ It demonstrates key capabilities required in **Business Intelligence, Data Analy
 Late deliveries increase customer churn, inflate operational costs, and disrupt supply chain efficiency.
 In the dataset analysed:
 
-- **54% of all orders** arrived late
+- **55% of all orders** (54.8%) arrived late
 - First Class shipping had a **95% late rate**
 - Late delivery rates were **consistent across every product category**
 
@@ -92,7 +98,7 @@ This project aims to:
 ### 🤖 **Machine Learning**
 - Random Forest classifier
 - Feature importance assessment
-- Hyperparameter tuning
+- Held-out test evaluation (accuracy, precision, recall, F1, AUC-ROC)
 
 ### 📊 **BI & Visualisation**
 - Tableau dashboard
@@ -139,6 +145,17 @@ venv\Scripts\activate     # Windows
 ### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
+```
+
+### 3b. Run the tests (optional)
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+### 3c. Database connection (only needed to run the ETL into PostgreSQL)
+```bash
+export DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/supply_chain_db
 ```
 
 ### 4. Import SQL schema into PostgreSQL
