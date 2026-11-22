@@ -147,6 +147,9 @@ venv\Scripts\activate     # Windows
 pip install -r requirements.txt
 ```
 
+### 3a. Get the raw data (needed for the notebooks and the ETL)
+Download `DataCoSupplyChainDataset.csv` from the [Kaggle dataset](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) and save it as `data/DataCoSupplyChainDataset.csv` (the `data/` folder is git-ignored). The tests and the Tableau export do not need it.
+
 ### 3b. Run the tests (optional)
 ```bash
 pip install -r requirements-dev.txt
