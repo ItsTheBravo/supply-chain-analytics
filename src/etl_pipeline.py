@@ -8,6 +8,7 @@ Description: Loads CSV data into PostgreSQL star schema
 =============================================================================
 """
 
+import os
 import pandas as pd
 import numpy as np
 from sqlalchemy import create_engine, text
@@ -17,7 +18,9 @@ warnings.filterwarnings('ignore')
 
 
 def get_database_connection():
-    connection_string = "postgresql://johnpaulmcgrath@localhost:5432/supply_chain_db"
+    connection_string = os.environ.get(
+        "DATABASE_URL", "postgresql://localhost:5432/supply_chain_db"
+    )
     engine = create_engine(connection_string)
     print("✅ Database connection established")
     return engine
