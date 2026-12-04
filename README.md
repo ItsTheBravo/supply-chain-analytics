@@ -1,4 +1,7 @@
 # 🚚 Supply Chain Late Delivery Intelligence
+
+[![CI](https://github.com/ItsTheBravo/supply-chain-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsTheBravo/supply-chain-analytics/actions/workflows/ci.yml) [![Runs from a clean clone](https://github.com/ItsTheBravo/supply-chain-analytics/actions/workflows/run-from-clone.yml/badge.svg)](https://github.com/ItsTheBravo/supply-chain-analytics/actions/workflows/run-from-clone.yml)
+
 A full-stack data and machine learning project demonstrating an end-to-end analytics workflow — from raw data ingestion to predictive modelling and dashboard delivery.
 
 ![Dashboard Preview](tableau/screenshots/dashboard_main.png)
@@ -11,7 +14,7 @@ A full-stack data and machine learning project demonstrating an end-to-end analy
 
 ---
 
-# 📘 Table of Contents
+# Table of Contents
 - [Overview](#overview)
 - [Business Problem](#business-problem)
 - [Project Objectives](#project-objectives)
@@ -19,13 +22,13 @@ A full-stack data and machine learning project demonstrating an end-to-end analy
 - [Features](#features)
 - [Dataset](#dataset)
 - [Tech Stack](#tech-stack)
-- [Installation](#installation)
+- [How to run it](#how-to-run-it)
 - [Usage](#usage)
 - [Machine Learning Model](#machine-learning-model)
 - [SQL Capabilities Demonstrated](#sql-capabilities-demonstrated)
 - [Project Structure](#project-structure)
 - [Dashboard](#dashboard)
-- [Contributing](#contributing)
+- [What this proves](#what-this-proves)
 - [Support](#support)
 - [Author](#author)
 - [Acknowledgements](#acknowledgements)
@@ -33,14 +36,14 @@ A full-stack data and machine learning project demonstrating an end-to-end analy
 
 ---
 
-# 🎯 Overview
+# Overview
 This project analyses 180k+ supply chain orders to understand why over half of all deliveries arrive late and builds a **machine learning model** to predict late shipments *before they leave the warehouse*.
 
 It demonstrates key capabilities required in **Business Intelligence, Data Analytics, Supply Chain Analytics, and ML Engineering**.
 
 ---
 
-# 🏷️ Business Problem
+# Business Problem
 Late deliveries increase customer churn, inflate operational costs, and disrupt supply chain efficiency.
 In the dataset analysed:
 
@@ -52,7 +55,7 @@ This indicates a systemic issue rather than an isolated operational one.
 
 ---
 
-# 🎯 Project Objectives
+# Project Objectives
 This project aims to:
 
 1. Identify the root causes of late deliveries
@@ -63,7 +66,7 @@ This project aims to:
 
 ---
 
-# 🏗️ Architecture
+# Architecture
 
 ```text
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -83,7 +86,7 @@ This project aims to:
 └─────────────────┘
 ```
 
-# ⭐ Features
+# Features
 
 ### 🔍 **Exploratory Analysis**
 - Trend analysis
@@ -106,7 +109,7 @@ This project aims to:
 
 ---
 
-# 📦 Dataset
+# Dataset
 
 **Source:** [DataCo Smart Supply Chain](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
 **Records:** 180,000+
@@ -115,7 +118,7 @@ This project aims to:
 
 ---
 
-# 🛠️ Tech Stack
+# Tech Stack
 
 | Layer | Technology |
 |-------|------------|
@@ -127,53 +130,57 @@ This project aims to:
 | Version Control | Git/GitHub |
 
 ---
-# 🔧 Installation
+# How to run it
 
-### 1. Clone the repository
+The tests check the README's headline figures against the exported data. They need Git and Python 3.11 (the version CI
+uses), and no database or download.
+
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/ItsTheBravo/supply-chain-analytics.git
+cd supply-chain-analytics
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+```
+If PowerShell blocks `Activate.ps1`, skip it and type `.venv\Scripts\python` in place of `python`.
+
+**macOS**
 ```bash
 git clone https://github.com/ItsTheBravo/supply-chain-analytics.git
 cd supply-chain-analytics
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
 ```
 
-### 2. Create a virtual environment
-```bash
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-venv\Scripts\activate     # Windows
-```
+The `run-from-clone` workflow runs these steps on Windows and macOS whenever this section or the requirements change.
+The notebooks and the ETL need the raw data and, for the ETL, PostgreSQL:
 
-### 3. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3a. Get the raw data (needed for the notebooks and the ETL)
+### 1. Get the raw data (needed for the notebooks and the ETL)
 Download `DataCoSupplyChainDataset.csv` from the [Kaggle dataset](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis) and save it as `data/DataCoSupplyChainDataset.csv` (the `data/` folder is git-ignored). The tests and the Tableau export do not need it.
 
-### 3b. Run the tests (optional)
-```bash
-pip install -r requirements-dev.txt
-pytest
-```
-
-### 3c. Database connection (only needed to run the ETL into PostgreSQL)
+### 2. Database connection (only needed to run the ETL into PostgreSQL)
 ```bash
 export DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/supply_chain_db
 ```
+On Windows (PowerShell): `$env:DATABASE_URL = "postgresql://USER:PASSWORD@localhost:5432/supply_chain_db"`.
 
-### 4. Import SQL schema into PostgreSQL
+### 3. Import SQL schema into PostgreSQL
 ```bash
 psql -U your_user -d your_db -f sql/create_tables.sql
 ```
 
-### 5. Run ETL pipeline
+### 4. Run ETL pipeline
 ```bash
 python src/etl_pipeline.py
 ```
 
 ---
 
-# ▶️ Usage
+# Usage
 
 ### Run data exploration
 Open:
@@ -190,7 +197,7 @@ Import this into Tableau to create dashboards or replicate the existing one.
 
 ---
 
-# 🤖 Machine Learning Model
+# Machine Learning Model
 
 **Random Forest Classifier results:**
 
@@ -210,7 +217,7 @@ Import this into Tableau to create dashboards or replicate the existing one.
 
 ---
 
-# 📈 SQL Capabilities Demonstrated
+# SQL Capabilities Demonstrated
 - CTEs
 - Analytical Window Functions
 - Ranking and cohort analysis
@@ -219,7 +226,7 @@ Import this into Tableau to create dashboards or replicate the existing one.
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```text
 supply-chain-analytics/
@@ -239,7 +246,7 @@ supply-chain-analytics/
 
 ---
 
-# 📊 Dashboard
+# Dashboard
 
 Interactive Tableau dashboard providing:
 - KPI summaries
@@ -252,13 +259,24 @@ Interactive Tableau dashboard providing:
 
 ---
 
-# 🆘 Support
+# What this proves
+
+- End-to-end analytics on a public dataset: a PostgreSQL star schema, a Python ETL, SQL analysis, a Tableau dashboard and
+  a classifier.
+- Figures you can check: the headline numbers (180,519 orders, 54.8% late, First Class 95.3% late, 23 categories between
+  50% and 60%) are tested in CI against the exported data.
+- Honest model reporting: precision (86.1%) and recall (55.9%) are given together, and the miss rate is called out as
+  the weak spot.
+
+---
+
+# Support
 
 If you encounter issues or have feature requests, please open an Issue on GitHub.
 
 ---
 
-# 👤 Author
+# Author
 
 **John-Paul McGrath**
 - GitHub: [@ItsTheBravo](https://github.com/ItsTheBravo)
@@ -266,14 +284,14 @@ If you encounter issues or have feature requests, please open an Issue on GitHub
 
 ---
 
-# 🙏 Acknowledgements
+# Acknowledgements
 - Dataset provided by Shashwatwork on Kaggle
 - Inspiration from supply chain BI case studies
 - Visualisation delivered with Tableau Public
 
 ---
 
-# 📄 Licence
+# Licence
 
 This project is licensed under the MIT Licence.
 You are free to use, modify, and distribute it with attribution.
